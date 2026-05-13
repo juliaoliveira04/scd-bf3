@@ -27,8 +27,6 @@ Generais: 4 | Traidores: [2] | m=1
 Comandante: G0 | Ordem: ATACAR
 Condição para consenso: n >= 3m+1 → 4 >= 4: ✅
 
-  (15 mensagens simuladas — use sem -q para listar [LOG])
-
 
   G0 (comandante): ATACAR
   G1: ATACAR
@@ -61,8 +59,6 @@ ETAPA 2 – Algoritmo Oral Messages OM(m)
 Generais: 4 | Traidores: [0] | m=1
 Comandante: G0 | Ordem: ATACAR
 Condição para consenso: n >= 3m+1 → 4 >= 4: ✅
-
-  (15 mensagens simuladas — use sem -q para listar [LOG])
 
 
   G0 (comandante) *traidor*: ATACAR
@@ -97,8 +93,6 @@ ETAPA 2 – Algoritmo Oral Messages OM(m)
 Generais: 5 | Traidores: [1, 3] | m=2
 Comandante: G0 | Ordem: RECUAR
 Condição para consenso: n >= 3m+1 → 5 >= 7: ❌ INSUFICIENTE
-
-  (184 mensagens simuladas — use sem -q para listar [LOG])
 
 
   G0 (comandante): RECUAR
@@ -137,8 +131,6 @@ Generais: 7 | Traidores: [1, 3] | m=2
 Comandante: G0 | Ordem: RECUAR
 Condição para consenso: n >= 3m+1 → 7 >= 7: ✅
 
-  (2556 mensagens simuladas — use sem -q para listar [LOG])
-
 
   G0 (comandante): RECUAR
   G1 *traidor*: RECUAR
@@ -174,8 +166,6 @@ ETAPA 2 – Algoritmo Oral Messages OM(m)
 Generais: 4 | Traidores: [] | m=0
 Comandante: G0 | Ordem: ATACAR
 Condição para consenso: n >= 3m+1 → 4 >= 1: ✅
-
-  (3 mensagens simuladas — use sem -q para listar [LOG])
 
 
   G0 (comandante): ATACAR
