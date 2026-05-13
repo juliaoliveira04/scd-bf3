@@ -1,0 +1,193 @@
+╔══════════════════════════════════════════════════════════╗
+║       PROBLEMA DOS GENERAIS BIZANTINOS – BF3             ║
+╚══════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CENÁRIO: Comandante leal + 1 traidor (n=4, m=1) → CONSENSO ESPERADO
+
+============================================================
+ETAPA 1 – Simulação Ingênua (sem garantia de consenso)
+============================================================
+Generais: 4 | Traidores: [2] | Comandante: G0
+Ordem do comandante: ATACAR
+
+
+  G0 (comandante): ATACAR
+  G1: ATACAR
+  G2 *traidor*: ATACAR
+  G3: ATACAR
+
+  Consenso entre leais: ✅ SIM
+
+============================================================
+ETAPA 2 – Algoritmo Oral Messages OM(m)
+============================================================
+Generais: 4 | Traidores: [2] | m=1
+Comandante: G0 | Ordem: ATACAR
+Condição para consenso: n >= 3m+1 → 4 >= 4: ✅
+
+  (15 mensagens simuladas — use sem -q para listar [LOG])
+
+
+  G0 (comandante): ATACAR
+  G1: ATACAR
+  G2 *traidor*: ATACAR
+  G3: ATACAR
+
+  Consenso entre leais: ✅ SIM
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CENÁRIO: Comandante traidor, leais (n=4, m=1) → FALHA INGÊNUA / OM com consenso leal
+
+============================================================
+ETAPA 1 – Simulação Ingênua (sem garantia de consenso)
+============================================================
+Generais: 4 | Traidores: [0] | Comandante: G0
+Ordem do comandante: ATACAR
+
+
+  G0 (comandante*traidor*): ATACAR
+  G1: ATACAR
+  G2: RECUAR
+  G3: ATACAR
+
+  Consenso entre leais: ❌ NÃO
+
+============================================================
+ETAPA 2 – Algoritmo Oral Messages OM(m)
+============================================================
+Generais: 4 | Traidores: [0] | m=1
+Comandante: G0 | Ordem: ATACAR
+Condição para consenso: n >= 3m+1 → 4 >= 4: ✅
+
+  (15 mensagens simuladas — use sem -q para listar [LOG])
+
+
+  G0 (comandante) *traidor*: ATACAR
+  G1: ATACAR
+  G2: ATACAR
+  G3: ATACAR
+
+  Consenso entre leais: ✅ SIM
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CENÁRIO: 2 traidores, n=5 (insuficiente, precisa n>=7) → FALHA ESPERADA
+
+============================================================
+ETAPA 1 – Simulação Ingênua (sem garantia de consenso)
+============================================================
+Generais: 5 | Traidores: [1, 3] | Comandante: G0
+Ordem do comandante: RECUAR
+
+
+  G0 (comandante): RECUAR
+  G1 *traidor*: RECUAR
+  G2: RECUAR
+  G3 *traidor*: RECUAR
+  G4: RECUAR
+
+  Consenso entre leais: ✅ SIM
+
+============================================================
+ETAPA 2 – Algoritmo Oral Messages OM(m)
+============================================================
+Generais: 5 | Traidores: [1, 3] | m=2
+Comandante: G0 | Ordem: RECUAR
+Condição para consenso: n >= 3m+1 → 5 >= 7: ❌ INSUFICIENTE
+
+  (184 mensagens simuladas — use sem -q para listar [LOG])
+
+
+  G0 (comandante): RECUAR
+  G1 *traidor*: RECUAR
+  G2: ATACAR
+  G3 *traidor*: RECUAR
+  G4: ATACAR
+
+  Consenso entre leais: ❌ NÃO
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CENÁRIO: 2 traidores, n=7 (suficiente) → CONSENSO ESPERADO
+
+============================================================
+ETAPA 1 – Simulação Ingênua (sem garantia de consenso)
+============================================================
+Generais: 7 | Traidores: [1, 3] | Comandante: G0
+Ordem do comandante: RECUAR
+
+
+  G0 (comandante): RECUAR
+  G1 *traidor*: RECUAR
+  G2: RECUAR
+  G3 *traidor*: RECUAR
+  G4: RECUAR
+  G5: RECUAR
+  G6: RECUAR
+
+  Consenso entre leais: ✅ SIM
+
+============================================================
+ETAPA 2 – Algoritmo Oral Messages OM(m)
+============================================================
+Generais: 7 | Traidores: [1, 3] | m=2
+Comandante: G0 | Ordem: RECUAR
+Condição para consenso: n >= 3m+1 → 7 >= 7: ✅
+
+  (2556 mensagens simuladas — use sem -q para listar [LOG])
+
+
+  G0 (comandante): RECUAR
+  G1 *traidor*: RECUAR
+  G2: RECUAR
+  G3 *traidor*: RECUAR
+  G4: RECUAR
+  G5: RECUAR
+  G6: RECUAR
+
+  Consenso entre leais: ✅ SIM
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CENÁRIO: Sem traidores (n=4) → CONSENSO TOTAL
+
+============================================================
+ETAPA 1 – Simulação Ingênua (sem garantia de consenso)
+============================================================
+Generais: 4 | Traidores: [] | Comandante: G0
+Ordem do comandante: ATACAR
+
+
+  G0 (comandante): ATACAR
+  G1: ATACAR
+  G2: ATACAR
+  G3: ATACAR
+
+  Consenso entre leais: ✅ SIM
+
+============================================================
+ETAPA 2 – Algoritmo Oral Messages OM(m)
+============================================================
+Generais: 4 | Traidores: [] | m=0
+Comandante: G0 | Ordem: ATACAR
+Condição para consenso: n >= 3m+1 → 4 >= 1: ✅
+
+  (3 mensagens simuladas — use sem -q para listar [LOG])
+
+
+  G0 (comandante): ATACAR
+  G1: ATACAR
+  G2: ATACAR
+  G3: ATACAR
+
+  Consenso entre leais: ✅ SIM
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  FIM DOS EXPERIMENTOS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
